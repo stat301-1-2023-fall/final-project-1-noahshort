@@ -45,7 +45,15 @@ GitHub (free account) cannot store large files. If you try to commit and push a 
 
 ## Data source
 
-Blah blah blah^[where blah blah came from, an example of footnote]
+I sourced my data from Rotowire, specifically in their NFL tab under Combine and Pro Day data. The data itself contains data on 1,724 players who were scouted for the NFL draft. In this scouting there are categories of tests: measurements, time drills, jumps, and the bench press. The data also includes the team that drafted each player (if they were drafted). 
+
+[Link to my data source](https://www.rotowire.com/football/draft-workout-stats.php)
+
+```{r}
+library(tidyverse)
+rookie_data <- read_csv(c("data/workout-stats-QB.csv", "data/workout-stats-RB.csv", "data/workout-stats-WR.csv", "data/workout-stats-TE.csv"))
+```
+
 
 ## Why this data
 
