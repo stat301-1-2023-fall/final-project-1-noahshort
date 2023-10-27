@@ -10,63 +10,74 @@ format:
   html:
     toc: true
     embed-resources: true
-    
+    code-fold: show
+    link-external-newwindow: true
+
 execute:
-  echo: false
   warning: false
 
 from: markdown+emoji 
 ---
 
-::: {.callout-important}
-## Memo format
-
-Like all other submissions for this course, we expect the memo to be neat and well organized.
-
-You should make this document your own. This is a template. To help with this we have added a date to the yaml above (good whenever writing memos). You should remove this block when making this document your own.
-
-:::
-
 ::: {.callout-tip icon=false}
 
 ## Github Repo Link
 
-To link to your github **repo**sitory, appropriately edit the example link below. Meaning replace `https://your-github-repo-url` with your github repo url. Suggest verifying the link works before submitting.
 
 [My Github Repo Link](https://github.com/stat301-1-2023-fall/final-project-1-noahshort.git)
 
 :::
 
-::: {.callout-warning}
-GitHub (free account) cannot store large files. If you try to commit and push a large dataset you will have an ERROR! Any file over 100 MB (100,000 KB) needs to be added to the `.gitignore` file BEFORE committing.
-
-**We may need to do that for files in your final project!**
-:::
-
 ## Data source
 
-I sourced my data from Rotowire, specifically in their NFL tab under Combine and Pro Day data. The data itself contains data on 1,724 players who were scouted for the NFL draft. In this scouting there are categories of tests: measurements, time drills, jumps, and the bench press. The data also includes the team that drafted each player (if they were drafted). 
+I sourced my data from Rotowire, specifically in their NFL tab under Combine and Pro Day data as well as Season Stats data: there are two separate groups of data. The workout data contains metrics from pre-draft workouts for 1,700+ players dating back to 2004. The second set of data is season statistics from 2019-2022, broken up by year and statistic category: passing, receiving, rushing. Note that I am only looking at Quarterbacks, Wide Receivers, Running Backs, and Tight Ends because those are the only relevant positions for fantasy football. I will absolutely be linking data sets together (4 sets of workout data, 12 sets of statistical data), but luckily for me I have a player name key to distinguish each observation/player. In the event that two players have the same name, I will use positions or teams.  
 
-[Link to my data source](https://www.rotowire.com/football/draft-workout-stats.php)
+[Link to workout data](https://www.rotowire.com/football/draft-workout-stats.php)
 
-```{r}
-library(tidyverse)
-rookie_data <- read_csv(c("data/workout-stats-QB.csv", "data/workout-stats-RB.csv", "data/workout-stats-WR.csv", "data/workout-stats-TE.csv"))
-```
+[Link to season statistics data](https://www.rotowire.com/football/player-stats.php)
 
 
 ## Why this data
 
-Blah blah blah^[another footnote]
+I love fantasy football; it's listed as an interest of mine on my resume. So, this project will be inherently interesting to me no matter which direction I take it. Ideally, I would like to try to find non-obvious connections between combine performances and fantasy football scoring (which is really just general season statistics). I am in a league where we keep our entire roster year-over-year, so every new year we draft solely from rookies. Next year I have several first round draft picks I've accumulated from trades, so I would love to discover a lesser known stat to look at. 
 
 ## Data quality & complexity check
 
-Blah blah blah
+```{r}
+#| label: Reading in Data
+#| code-fold: false
+
+library(tidyverse)
+workout_data <- read_csv(
+  c(
+    "data/workout-stats-QB.csv", 
+    "data/workout-stats-RB.csv", 
+    "data/workout-stats-WR.csv", 
+    "data/workout-stats-TE.csv"
+    ))
+
+stats_data <- read_csv(
+  c(
+    "data/rotowire-passing-fantasy-stats-19.csv",
+    "data/rotowire-passing-fantasy-stats-20.csv",
+    "data/rotowire-passing-fantasy-stats-21.csv",
+    "data/rotowire-passing-fantasy-stats-22.csv",
+    "data/rotowire-rushing-fantasy-stats-19.csv",
+    "data/rotowire-rushing-fantasy-stats-20.csv",
+    "data/rotowire-rushing-fantasy-stats-21.csv",
+    "data/rotowire-rushing-fantasy-stats-22.csv",
+    "data/rotowire-receiving-fantasy-stats-19.csv",
+    "data/rotowire-receiving-fantasy-stats-20.csv",
+    "data/rotowire-receiving-fantasy-stats-21.csv",
+    "data/rotowire-receiving-fantasy-stats-22.csv"
+    
+  )
+)
+```
+
+The data is of high quality. Rotowire makes it easy to read everything in as a csv file I downloaded from their site directly. One thing I'll need to adjust early on is the naming of variables because the Rotowire data uses a double heading; for example, "Measurements" includes "height," "weight," and "hands". This then shows up in R as "Measurements," "1..." "2..." etc. This shouldn't take too long, but I will need to be careful to name the variables correctly. There will also be a lot of missingness. First, many players skip certain exercises when doing a pre-draft workout, so their results will be NA. Second, the statistics data is formatted so that the "Passing" data includes ANY player who recorded a passing statistic all season, and also includes all of their rushing and receiving stats. Many quarterbacks don't receive a pass, for example, so those stats will be missing. 
 
 ## Potential data issues
 
-Blah blah blah
+The most challenging aspect of tidying my data will be getting all the desired statistics to the respective player without duplication. Merging the workout data with the season stats will be fine, but merging each year's stats will be tougher. This is because there are 4 years of data that need to merge together, and then (ideally) take averages of that data based on total games played. Furthermore, many players will show up multiple times within the 3 data sets for a particular year because they recorded a passing, receiving, and rushing statistic. I will need to identify these and get rid of the duplicates early on to help with the merging and sorting I'd like to do. Finally, a vast majority of the players from workout data will not show up in the season stats data because they were either never drafted, or were out of the league before 2018. I am leaning towards leaving them all in the data set and dealing with the missingness, then using a filter(is.na) with games played to cut down the set I investigate. These players could also be useful for making conclusions about the simple likelihood of being drafted, too. 
 
-## Misc
-
-Blah Blah

@@ -21,6 +21,40 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -2977,7 +3011,6 @@ vertical-align: -.125em;
   <li><a href="#why-this-data" id="toc-why-this-data" class="nav-link" data-scroll-target="#why-this-data">Why this data</a></li>
   <li><a href="#data-quality-complexity-check" id="toc-data-quality-complexity-check" class="nav-link" data-scroll-target="#data-quality-complexity-check">Data quality &amp; complexity check</a></li>
   <li><a href="#potential-data-issues" id="toc-potential-data-issues" class="nav-link" data-scroll-target="#potential-data-issues">Potential data issues</a></li>
-  <li><a href="#misc" id="toc-misc" class="nav-link" data-scroll-target="#misc">Misc</a></li>
   </ul>
 </nav>
 </div>
@@ -3014,20 +3047,6 @@ Data Science 1 with R (STAT 301-1)</p><p></p>
 
 </header>
 
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Memo format
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Like all other submissions for this course, we expect the memo to be neat and well organized.</p>
-<p>You should make this document your own. This is a template. To help with this we have added a date to the yaml above (good whenever writing memos). You should remove this block when making this document your own.</p>
-</div>
-</div>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3038,53 +3057,57 @@ Github Repo Link
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>To link to your github <strong>repo</strong>sitory, appropriately edit the example link below. Meaning replace <code>https://your-github-repo-url</code> with your github repo url. Suggest verifying the link works before submitting.</p>
 <p><a href="https://github.com/stat301-1-2023-fall/final-project-1-noahshort.git">My Github Repo Link</a></p>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>GitHub (free account) cannot store large files. If you try to commit and push a large dataset you will have an ERROR! Any file over 100 MB (100,000 KB) needs to be added to the <code>.gitignore</code> file BEFORE committing.</p>
-<p><strong>We may need to do that for files in your final project!</strong></p>
 </div>
 </div>
 <section id="data-source" class="level2">
 <h2 class="anchored" data-anchor-id="data-source">Data source</h2>
-<p>I sourced my data from Rotowire, specifically in their NFL tab under Combine and Pro Day data. The data itself contains data on 1,724 players who were scouted for the NFL draft. In this scouting there are categories of tests: measurements, time drills, jumps, and the bench press. The data also includes the team that drafted each player (if they were drafted).</p>
-<p><a href="https://www.rotowire.com/football/draft-workout-stats.php">Link to my data source</a></p>
+<p>I sourced my data from Rotowire, specifically in their NFL tab under Combine and Pro Day data as well as Season Stats data: there are two separate groups of data. The workout data contains metrics from pre-draft workouts for 1,700+ players dating back to 2004. The second set of data is season statistics from 2019-2022, broken up by year and statistic category: passing, receiving, rushing. Note that I am only looking at Quarterbacks, Wide Receivers, Running Backs, and Tight Ends because those are the only relevant positions for fantasy football. I will absolutely be linking data sets together (4 sets of workout data, 12 sets of statistical data), but luckily for me I have a player name key to distinguish each observation/player. In the event that two players have the same name, I will use positions or teams.</p>
+<p><a href="https://www.rotowire.com/football/draft-workout-stats.php">Link to workout data</a></p>
+<p><a href="https://www.rotowire.com/football/player-stats.php">Link to season statistics data</a></p>
 </section>
 <section id="why-this-data" class="level2">
 <h2 class="anchored" data-anchor-id="why-this-data">Why this data</h2>
-<p>Blah blah blah<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>I love fantasy football; it’s listed as an interest of mine on my resume. So, this project will be inherently interesting to me no matter which direction I take it. Ideally, I would like to try to find non-obvious connections between combine performances and fantasy football scoring (which is really just general season statistics). I am in a league where we keep our entire roster year-over-year, so every new year we draft solely from rookies. Next year I have several first round draft picks I’ve accumulated from trades, so I would love to discover a lesser known stat to look at.</p>
 </section>
 <section id="data-quality-complexity-check" class="level2">
 <h2 class="anchored" data-anchor-id="data-quality-complexity-check">Data quality &amp; complexity check</h2>
-<p>Blah blah blah</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>workout_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/workout-stats-QB.csv&quot;</span>, </span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/workout-stats-RB.csv&quot;</span>, </span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/workout-stats-WR.csv&quot;</span>, </span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/workout-stats-TE.csv&quot;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    ))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>stats_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-passing-fantasy-stats-19.csv&quot;</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-passing-fantasy-stats-20.csv&quot;</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-passing-fantasy-stats-21.csv&quot;</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-passing-fantasy-stats-22.csv&quot;</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-rushing-fantasy-stats-19.csv&quot;</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-rushing-fantasy-stats-20.csv&quot;</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-rushing-fantasy-stats-21.csv&quot;</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-rushing-fantasy-stats-22.csv&quot;</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-receiving-fantasy-stats-19.csv&quot;</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-receiving-fantasy-stats-20.csv&quot;</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-receiving-fantasy-stats-21.csv&quot;</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;data/rotowire-receiving-fantasy-stats-22.csv&quot;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The data is of high quality. Rotowire makes it easy to read everything in as a csv file I downloaded from their site directly. One thing I’ll need to adjust early on is the naming of variables because the Rotowire data uses a double heading; for example, “Measurements” includes “height,” “weight,” and “hands”. This then shows up in R as “Measurements,” “1…” “2…” etc. This shouldn’t take too long, but I will need to be careful to name the variables correctly. There will also be a lot of missingness. First, many players skip certain exercises when doing a pre-draft workout, so their results will be NA. Second, the statistics data is formatted so that the “Passing” data includes ANY player who recorded a passing statistic all season, and also includes all of their rushing and receiving stats. Many quarterbacks don’t receive a pass, for example, so those stats will be missing.</p>
 </section>
 <section id="potential-data-issues" class="level2">
 <h2 class="anchored" data-anchor-id="potential-data-issues">Potential data issues</h2>
-<p>Blah blah blah</p>
-</section>
-<section id="misc" class="level2">
-<h2 class="anchored" data-anchor-id="misc">Misc</h2>
-<p>Blah Blah</p>
+<p>The most challenging aspect of tidying my data will be getting all the desired statistics to the respective player without duplication. Merging the workout data with the season stats will be fine, but merging each year’s stats will be tougher. This is because there are 4 years of data that need to merge together, and then (ideally) take averages of that data based on total games played. Furthermore, many players will show up multiple times within the 3 data sets for a particular year because they recorded a passing, receiving, and rushing statistic. I will need to identify these and get rid of the duplicates early on to help with the merging and sorting I’d like to do. Finally, a vast majority of the players from workout data will not show up in the season stats data because they were either never drafted, or were out of the league before 2018. I am leaning towards leaving them all in the data set and dealing with the missingness, then using a filter(is.na) with games played to cut down the set I investigate. These players could also be useful for making conclusions about the simple likelihood of being drafted, too.</p>
 </section>
 
-
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
-
-<ol>
-<li id="fn1"><p>another footnote<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main>
+</main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -3317,6 +3340,20 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       });
     }
   }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+    var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+      }
+    }
 });
 </script>
 </div> <!-- /content -->
