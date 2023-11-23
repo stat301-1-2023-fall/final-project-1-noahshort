@@ -1,0 +1,38 @@
+---
+title: "Progress Memo 2"
+subtitle: |
+  | Final Project 
+  | Data Science 1 with R (STAT 301-1)
+author: "Noah Short"
+date: today
+
+format:
+  html:
+    toc: true
+    embed-resources: true
+    code-fold: show
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji 
+---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+
+[My Github Repo Link](https://github.com/stat301-1-2023-fall/final-project-1-noahshort.git)
+
+:::
+
+## Progress Thus Far - Data Tidying
+The largest chunk of work I've completed was getting my data into a tidy and easily workable format. I started with 12 data sets of statistics and 4 data sets of workout data. I now have 3 data sets I plan to use: one of total statistics and workout data for offensive skill players (passing, rushing, receiving) between 2019 and 2022, one for per-game statistics and -the same- workout data over the same period, and a final data set of purely workout data that dates back to 2003. 
+
+The tidying process began with naming and classifying the variables as I wished. I wrote a function for this to make the process easier for each of the 16 data sets. Once I could work with the data, I altered some specific variables for ease of use: I converted the position variable to a function by creating levels and wrote a function to convert the height variable to a numeric in inches. Next, I had to deal with the duplication of players who played on multiple teams in a season, which was accomplished by grouping the data by name and summing their statistics. I could then combine the data sets by year. A problem then came up which required me to go back into the data and probe a bit: a player who recorded stats in multiple categories would only have those specific games on the corresponding data sets. So, I couldn't just filter out the duplicates; I had to go in and arrange by the name and games played and then slice by the leading observation. Once this was done, I could bind the 4 years of data, sum up the numericals using across(), and I had a single frame for the 4 years I was interested in.
+
+I repeated much of the same process for the workout data, then used a join to combine the sets by player name. I ended the tidying process by writing the files to my desktop folder so I could use them in a separate script, as the tidying one was a bit of a mess by this point.
+
+
