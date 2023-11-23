@@ -239,3 +239,52 @@ clean_workout_rb <- workout_cleanup(workout_rb)
 #Now we want to attach these to the tidied statistical data and add all of these
 #workout variables to the observations there.
 #Can also look at relationships within the combine data about metrics and drafted/not
+
+full_workout_data <- bind_rows(clean_workout_qb, clean_workout_wr, clean_workout_te, clean_workout_rb)
+
+full_workout_data
+write_csv(full_workout_data, "data/workout_data.csv")
+
+#Now we can join the total and per game stats data to the workout data using name as a key
+#Want to attach only those that are in the stats data from the workout data.
+#Notice that there are two team columns, I want the one from combine data because 
+#we can see who was drafted and what team drafted them, compared to a random team that they played on
+
+final_data <- left_join(full_stats, full_workout_data, by = "name") |> 
+  rename(playing_team = team.x, drafted_team = team.y) |> 
+  relocate(name, drafted_team, playing_team)
+
+final_data
+glimpse(final_data)
+
+#One last thing, let's convert the height variable to a numeric using a function 
+#Will need to use string split and split it into parts
+
+
+height_convert <- function(string) {
+  metrics <- strsplit(string, "-")[[1]]
+  ft <- as.numeric(metrics[1])
+  inc <- as.numeric(metrics[2])
+  total_hgt <- (ft * 12) + inc
+  return(total_hgt)
+}
+complete_data <- final_data |> 
+  rowwise() |> 
+  mutate(height = height_convert(height))
+glimpse(complete_data)
+
+#Now do the same for ppg data
+final_pg_data <- left_join(per_game_stats, full_workout_data, by = "name") |> 
+  rename(playing_team = team.x, drafted_team = team.y) |> 
+  relocate(name, drafted_team, playing_team)
+
+complete_pg_data <- final_pg_data |> 
+  rowwise() |> 
+  mutate(height = height_convert(height))
+glimpse(complete_pg_data)
+
+#Booyah. Data complete
+
+write_csv(complete_data, "data/full_data.csv")
+write_csv(complete_pg_data, "data/full_pg_data")
+
