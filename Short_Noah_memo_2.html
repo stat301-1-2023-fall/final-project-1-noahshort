@@ -2974,6 +2974,7 @@ vertical-align: -.125em;
    
   <ul>
   <li><a href="#progress-thus-far---data-tidying" id="toc-progress-thus-far---data-tidying" class="nav-link active" data-scroll-target="#progress-thus-far---data-tidying">Progress Thus Far - Data Tidying</a></li>
+  <li><a href="#progress-thus-far---exploration" id="toc-progress-thus-far---exploration" class="nav-link" data-scroll-target="#progress-thus-far---exploration">Progress Thus Far - Exploration</a></li>
   </ul>
 </nav>
 </div>
@@ -3028,6 +3029,28 @@ Github Repo Link
 <p>The largest chunk of work I’ve completed was getting my data into a tidy and easily workable format. I started with 12 data sets of statistics and 4 data sets of workout data. I now have 3 data sets I plan to use: one of total statistics and workout data for offensive skill players (passing, rushing, receiving) between 2019 and 2022, one for per-game statistics and -the same- workout data over the same period, and a final data set of purely workout data that dates back to 2003.</p>
 <p>The tidying process began with naming and classifying the variables as I wished. I wrote a function for this to make the process easier for each of the 16 data sets. Once I could work with the data, I altered some specific variables for ease of use: I converted the position variable to a function by creating levels and wrote a function to convert the height variable to a numeric in inches. Next, I had to deal with the duplication of players who played on multiple teams in a season, which was accomplished by grouping the data by name and summing their statistics. I could then combine the data sets by year. A problem then came up which required me to go back into the data and probe a bit: a player who recorded stats in multiple categories would only have those specific games on the corresponding data sets. So, I couldn’t just filter out the duplicates; I had to go in and arrange by the name and games played and then slice by the leading observation. Once this was done, I could bind the 4 years of data, sum up the numericals using across(), and I had a single frame for the 4 years I was interested in.</p>
 <p>I repeated much of the same process for the workout data, then used a join to combine the sets by player name. I ended the tidying process by writing the files to my desktop folder so I could use them in a separate script, as the tidying one was a bit of a mess by this point.</p>
+</section>
+<section id="progress-thus-far---exploration" class="level2">
+<h2 class="anchored" data-anchor-id="progress-thus-far---exploration">Progress Thus Far - Exploration</h2>
+<p>So far I am just looking at certain relationships that I find may be telling. I’m starting with the (seemingly) predictable ones, but finding they may not be as predictable as I thought. For example, the distribution of games played is far more skewed right than I expected. I thought the center would sit around 20 games over the 4 years but it is much closer to 5 games. This is a byproduct of all of the role players in the data set. Another surprise was the lack of relation between 40-yard dash time and wide receiver touchdowns scored per game. One relationship that was expected was the difference in 40-yard dash time between players of different positions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="%22plots/games_played.png" class="quarto-discovered-preview-image img-fluid figure-img"></p>
+<p></p><figcaption class="figure-caption">Univariate Distribution of Games Played</figcaption><p></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="%22plots/rec_td_v_forty.png" class="img-fluid figure-img"></p>
+<p></p><figcaption class="figure-caption">Rec TDs per Game vs 40 Yard Dash</figcaption><p></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="%22plots/forty_by_position.png" class="img-fluid figure-img"></p>
+<p></p><figcaption class="figure-caption">Forty Time by Position</figcaption><p></p>
+</figure>
+</div>
 </section>
 
 </main>

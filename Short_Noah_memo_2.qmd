@@ -35,4 +35,13 @@ The tidying process began with naming and classifying the variables as I wished.
 
 I repeated much of the same process for the workout data, then used a join to combine the sets by player name. I ended the tidying process by writing the files to my desktop folder so I could use them in a separate script, as the tidying one was a bit of a mess by this point.
 
+## Progress Thus Far - Exploration
+So far I am just looking at certain relationships that I find may be telling. I'm starting with the (seemingly) predictable ones, but finding they may not be as predictable as I thought. For example, the distribution of games played is far more skewed right than I expected. I thought the center would sit around 20 games over the 4 years but it is much closer to 5 games. This is a byproduct of all of the role players in the data set. Another surprise was the lack of relation between 40-yard dash time and wide receiver touchdowns scored per game. One relationship that was expected was the difference in 40-yard dash time between players of different positions. 
+
+![Univariate Distribution of Games Played]("plots/games_played.png)
+
+![Rec TDs per Game vs 40 Yard Dash]("plots/rec_td_v_forty.png)
+
+![Forty Time by Position]("plots/forty_by_position)
+
 
