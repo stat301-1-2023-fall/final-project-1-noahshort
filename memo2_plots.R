@@ -53,4 +53,4 @@ folder_path <- path.expand("~/Desktop/stat-301-1/final_project/final-project-1-n
 ggsave(filename = "drafted_by_workout.png", drafted_by_workout, path = folder_path)
 ggsave(filename = "forty_by_position.png", forty_by_position, path = folder_path)
 ggsave(filename = "rec_td_v_forty.png", rec_td_v_forty, path = folder_path)
-ggsave(filename = "games_played.png", games_played, path = folder_path)
+ggsave(filename = "games_played.png", games_uni, path = folder_path)
