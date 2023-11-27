@@ -3036,7 +3036,117 @@ Github Repo Link
 <p>Starting with the statistical data, I used 12 data sets in total: 3 for each year broken down by receiving, rushing, and passing stats. As an example, the 2019 passing stats dataset included the FULL stats (passing, rushing, and receiving) for each player that RECORDED a PASSING stat in 2019. This means that each of these data sets had the same variables: name, position, and 17 statistical metrics. The passing stats tended to have around 100 observations, rushing had around 350, and receiving had roughly 500. There was a lot of overlap across these data sets as most players recorded stats in multiple years. All variables were characters, so I converted the statistics to numerics and the position to a factor. Missingness is a non-issue in the statistical data.</p>
 <p>The workout data was made up of 4 data sets, one for each of the positions: quarterback, wide receiver, running back, and tight end. I limited myself to these positions for two reasons: a) these are the fantasy-relevant positions and b) these positions are the ones likely to record stats in-game. In total, the data included 1,728 observations, where each was a player’s workout performance. The variables were, again, mostly characters, so I converted 10 metrics to numerics, created a factor for whether the workout was at the official combine (held by the NFL) or a pro day (held by the player’s school). I also maintained the year of the workout. One fun data analysis-related note is that each of the exercises also includes a percentile metric based on where the player falls all-time for his position. This was also converted to a numeric. Missingness is large in the workout data because not all players complete all exercises. For example, very few quarterbacks complete the bench press because of the strain it puts on the shoulder.</p>
 <p>After much data wrangling and tidying, my final frame contains 1,083 observations (players) and 38 variables. 3 of these are characters (name, drafted_team and playing_team), 2 are factors (position and workout_type) and 33 are numerics. 16 of these numerics are the player’s statistics between 2019 and 2022, 16 are metrics from their workouts before the draft, and another is the year they were drafted. Here is the missing variable report:</p>
-<p>!html[missingness.html]</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">variable</th>
+<th style="text-align: right;">n_miss</th>
+<th style="text-align: right;">pct_miss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">cone</td>
+<td style="text-align: right;">670</td>
+<td style="text-align: right;">61.86519</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cone_pct</td>
+<td style="text-align: right;">670</td>
+<td style="text-align: right;">61.86519</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">shuttle</td>
+<td style="text-align: right;">659</td>
+<td style="text-align: right;">60.84949</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">shuttle_pct</td>
+<td style="text-align: right;">659</td>
+<td style="text-align: right;">60.84949</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bench</td>
+<td style="text-align: right;">659</td>
+<td style="text-align: right;">60.84949</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bench_pct</td>
+<td style="text-align: right;">659</td>
+<td style="text-align: right;">60.84949</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">broad</td>
+<td style="text-align: right;">524</td>
+<td style="text-align: right;">48.38412</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">broad_pct</td>
+<td style="text-align: right;">524</td>
+<td style="text-align: right;">48.38412</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">vert</td>
+<td style="text-align: right;">514</td>
+<td style="text-align: right;">47.46076</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">vert_pct</td>
+<td style="text-align: right;">514</td>
+<td style="text-align: right;">47.46076</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">forty_dash</td>
+<td style="text-align: right;">489</td>
+<td style="text-align: right;">45.15235</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">forty_pct</td>
+<td style="text-align: right;">489</td>
+<td style="text-align: right;">45.15235</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">arm</td>
+<td style="text-align: right;">485</td>
+<td style="text-align: right;">44.78301</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hand</td>
+<td style="text-align: right;">482</td>
+<td style="text-align: right;">44.50600</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">year</td>
+<td style="text-align: right;">425</td>
+<td style="text-align: right;">39.24284</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">drafted_team</td>
+<td style="text-align: right;">401</td>
+<td style="text-align: right;">37.02678</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">type</td>
+<td style="text-align: right;">401</td>
+<td style="text-align: right;">37.02678</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">height</td>
+<td style="text-align: right;">401</td>
+<td style="text-align: right;">37.02678</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">weight</td>
+<td style="text-align: right;">401</td>
+<td style="text-align: right;">37.02678</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>We see that 401 observations have no height, weight, or workout type recorded. This means that 401 players in our data have no workout data on file. We will explore the implications of this early in our explorations. Otherwise, the missingness of each of the exercises and corresponding percentiles can be chalked up to these players skipping these exercises during their workouts, which was expected.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>

@@ -13,6 +13,7 @@ format:
     code-fold: show
     link-external-newwindow: true
 
+echo: false
 execute:
   warning: false
 
@@ -45,7 +46,24 @@ The workout data was made up of 4 data sets, one for each of the positions: quar
 
 After much data wrangling and tidying, my final frame contains 1,083 observations (players) and 38 variables. 3 of these are characters (name, drafted_team and playing_team), 2 are factors (position and workout_type) and 33 are numerics. 16 of these numerics are the player's statistics between 2019 and 2022, 16 are metrics from their workouts before the draft, and another is the year they were drafted. Here is the missing variable report:
 
-!html[missingness.html]
+```{r}
+#| label: load packages, read data
+#| include: false
+
+library(tidyverse)
+library(knitr)
+library(naniar)
+total <- read_csv("data/FINAL_total_data.csv")
+per_game <- read_csv("data/FINAL_pg_data.csv")
+```
+```{r}
+#| label: missingness
+kable(miss_var_summary(total) |> filter(n_miss > 0))
+
+
+```
+
+We see that 401 observations have no height, weight, or workout type recorded. This means that 401 players in our data have no workout data on file. We will explore the implications of this early in our explorations. Otherwise, the missingness of each of the exercises and corresponding percentiles can be chalked up to these players skipping these exercises during their workouts, which was expected. 
 
 
 
