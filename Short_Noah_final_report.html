@@ -2974,6 +2974,8 @@ vertical-align: -.125em;
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data-overview-and-quality" id="toc-data-overview-and-quality" class="nav-link" data-scroll-target="#data-overview-and-quality">Data Overview and Quality</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
 </div>
@@ -3025,6 +3027,32 @@ Github Repo Link
 </div>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This exploratory data analysis aims to look at potential links between player performance in pre-draft workouts and their statistical performance across the four most recent, full NFL seasons (2019-2022). This analysis was motivated by my intense interest and competitive drive in the gauntlet known as Fantasy Football; namely, the short-term outlook for my Dynasty team (a special format of league where each participant’s roster stays the same year-over-year). I will have several first-round rookie selections this Spring and want to find out what I should specifically be looking for leading up to draft day.</p>
+<p>The data used in this analysis all comes from Rotowire, a fantasy sports hub for news, data, and discourse. I use two types of data: workout data and statistical data. The data is very reliable due to its wide-spanning use over multiple media platforms, awards presentations, and gambling relevance! Here are links to each of the data sources:</p>
+</section>
+<section id="data-overview-and-quality" class="level2">
+<h2 class="anchored" data-anchor-id="data-overview-and-quality">Data Overview and Quality</h2>
+<p>A concise high level overview of the dataset(s) being explored. Description of the dataset(s) that covers basics: size, number of observations, number, of variables, variable types, and discussion of any quality issues (especially missingness and how it may impact the analysis). Highlight any important data collection issues or concerns. If over-technical, but important, then place technical details in Appendix: technical info.</p>
+<p>Starting with the statistical data, I used 12 data sets in total: 3 for each year broken down by receiving, rushing, and passing stats. As an example, the 2019 passing stats dataset included the FULL stats (passing, rushing, and receiving) for each player that RECORDED a PASSING stat in 2019. This means that each of these data sets had the same variables: name, position, and 17 statistical metrics. The passing stats tended to have around 100 observations, rushing had around 350, and receiving had roughly 500. There was a lot of overlap across these data sets as most players recorded stats in multiple years. All variables were characters, so I converted the statistics to numerics and the position to a factor. Missingness is a non-issue in the statistical data.</p>
+<p>The workout data was made up of 4 data sets, one for each of the positions: quarterback, wide receiver, running back, and tight end. I limited myself to these positions for two reasons: a) these are the fantasy-relevant positions and b) these positions are the ones likely to record stats in-game. In total, the data included 1,728 observations, where each was a player’s workout performance. The variables were, again, mostly characters, so I converted 10 metrics to numerics, created a factor for whether the workout was at the official combine (held by the NFL) or a pro day (held by the player’s school). I also maintained the year of the workout. One fun data analysis-related note is that each of the exercises also includes a percentile metric based on where the player falls all-time for his position. This was also converted to a numeric. Missingness is large in the workout data because not all players complete all exercises. For example, very few quarterbacks complete the bench press because of the strain it puts on the shoulder.</p>
+<p>After much data wrangling and tidying, my final frame contains 1,083 observations (players) and 38 variables. 3 of these are characters (name, drafted_team and playing_team), 2 are factors (position and workout_type) and 33 are numerics. 16 of these numerics are the player’s statistics between 2019 and 2022, 16 are metrics from their workouts before the draft, and another is the year they were drafted. Here is the missing variable report:</p>
+<p>!html[missingness.html]</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Links to Data Sources
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="https://www.rotowire.com/football/draft-workout-stats.php">Workout Data</a> <a href="https://www.rotowire.com/football/player-stats.php?type=fantasy">Statistical Data</a></p>
+</div>
+</div>
 </section>
 
 </main>
