@@ -67,6 +67,35 @@ We see that 401 observations have no height, weight, or workout type recorded. T
 
 ## Explorations
 
+After looking at the univariate distributions of most of the variables in the data, there were a few ideas I wanted to explore. I started by looking at the positions of the players to get a general idea of which position(s) dominate the data. The answer to that turned out to be wide receivers, followed by running backs, tight ends, and quarterbacks before the count quickly drops below 50. This is important to keep in mind when contextualizing the data by position later on. 
+
+![Positional Breakdown](plots/positional.png)
+
+Next, I looked into the draft results for the players based on the type of workout their results came from. Important to note is the loss of 400 observations from not having workout data. It turns out that the type of workout does not seem to have much of an affect on the draft results of the player, as about half of the participants from each workout setting were drafted.
+
+```{r}
+#| label: draft breakdown
+drafted <- per_game |> 
+  filter(!is.na(type)) |>
+  mutate(
+    drafted = if_else(drafted_team == "FA", "NO", "YES"),
+    .before = 1
+  ) 
+draftedt <- drafted |> 
+  summarize(
+    .by = c(type, drafted),
+    n = n()
+  )
+
+kable(draftedt)
+```
+
+
+![Draft Breakdown](plots/drafted.png)
+
+Lastly, the statistical variable with the most interesting univariate distribution was that of targets per game, or the number of times a player was targeted with a pass from the quarterback per game. After filtering out observations with 0 targets per game, meaning 0 across all 4 years, the peaks of the distribution are interesting. There is a huge spike at 1 target, which likely comes from players with a very low number of games played (maybe even 1) who only received 1 target each game. The overall center of the distribution is around 2 targets per game, and there are 25 or more players in each 0.2 tpg bin up to 3.6 targets. Then the data flattens and skews in the positive direction up to a couple of receivers who received 10+ targets per game: a huge number over several years if these players have many games played. 
+
+![Target Breakdown](plots/targets.png)
 
 
 
