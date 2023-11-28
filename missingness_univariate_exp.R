@@ -67,3 +67,6 @@ targets <- per_game |>
   geom_histogram(binwidth = 0.2, boundary = 0, fill = "red4") +
   labs(title = "Player Targets per Game", x = "Targets per Game", y = "Count")
 ggsave("targets.png", targets, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+
+

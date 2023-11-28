@@ -1,0 +1,63 @@
+library(tidyverse)
+library(knitr)
+total <- read_csv("data/FINAL_total_data.csv")
+pg <- read_csv("data/FINAL_pg_data.csv")
+
+
+
+workout_vars = list("height", "weight", "arm", "hand", "forty_dash", "shuttle", "cone", "vert", "broad", "bench")
+
+pg |> 
+  filter(position == "QB" | position == "RB" | position == "WR" | position == "TE") |> 
+  ggplot(aes(bench, position)) +
+  geom_violin(fill = "red4")
+
+
+
+for (i in workout_vars) {
+    plot <- pg |> 
+      ggplot(aes(x = .data[[i]], y = position)) +
+      geom_violin(fill = "red4") +
+      labs(title = paste("Violin Plot of", i, "by Position"))
+  folder_path <- path.expand("~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots/workout_violins")
+  ggsave(filename = str_c("violin_", i, ".png"), plot, path = folder_path)
+}
+
+#Forty, height, Shuttle, weight are unique, broad for tight ends
+
+forty <- pg |> 
+  filter(position == "QB" | position == "RB" | position == "WR" | position == "TE") |> 
+  ggplot(aes(forty_dash, position)) +
+  geom_violin(fill = "red4") +
+  labs(title = "Forty Yard Dash Times by Position", x = "Forty Time (s)", y = "Position")
+
+height <- pg |> 
+  filter(position == "QB" | position == "RB" | position == "WR" | position == "TE") |> 
+  ggplot(aes(height, position)) +
+  geom_violin(fill = "red4") +
+  labs(title = "Height by Position", x = "Height (in)", y = "Position")
+
+shuttle <- pg |> 
+  filter(position == "QB" | position == "RB" | position == "WR" | position == "TE") |> 
+  ggplot(aes(shuttle, position)) +
+  geom_violin(fill = "red4") +
+  labs(title = "Shuttle Run Times by Position", x = "Shuttle Time (s)", y = "Position")
+
+weight <- pg |> 
+  filter(position == "QB" | position == "RB" | position == "WR" | position == "TE") |> 
+  ggplot(aes(weight, position)) +
+  geom_violin(fill = "red4") +
+  labs(title = "Weight by Position", x = "Weight (lbs)", y = "Position")
+
+broad <- pg |> 
+  filter(position == "QB" | position == "RB" | position == "WR" | position == "TE") |> 
+  ggplot(aes(broad, position)) +
+  geom_violin(fill = "red4") +
+  labs(title = "Broad Jump by Position", x = "Broad Jump (in)", y = "Position")
+
+ggsave(filename = "workout_violin_forty.png", forty, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+ggsave(filename = "workout_violin_height.png", height, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+ggsave(filename = "workout_violin_shuttle.png", shuttle, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+ggsave(filename = "workout_violin_weight.png", weight, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+ggsave(filename = "workout_violin_broad.png", broad, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
