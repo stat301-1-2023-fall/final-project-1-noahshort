@@ -63,7 +63,9 @@ kable(miss_var_summary(total) |> filter(n_miss > 0))
 
 ```
 
-We see that 401 observations have no height, weight, or workout type recorded. This means that 401 players in our data have no workout data on file. We will explore the implications of this early in our explorations. Otherwise, the missingness of each of the exercises and corresponding percentiles can be chalked up to these players skipping these exercises during their workouts, which was expected. 
+We see that 401 observations have no height, weight, or workout type recorded. This means that 401 players in our data have no workout data on file. We will explore the implications of this early in our explorations. Otherwise, the missingness of each of the exercises and corresponding percentiles is due to these players skipping these exercises during their workouts, which was expected. 
+
+## Explorations
 
 
 
