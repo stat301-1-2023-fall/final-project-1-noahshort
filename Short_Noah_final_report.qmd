@@ -139,6 +139,26 @@ Wide Receiver: Forty Yard Dash, Broad Jump
 Tight End: Height, Weight, Broad Jump
 
 
+### QB: The Signal Caller
+I decided to start with the position I thought I would have the least luck with in terms of discovering trends. So many of the quarterback's duties are completely unrelated to his physical ability, making me skeptical of how indicative weight and broad jump would be of success. Luckily for me, there were some trends to look at.
+
+While not completely consistent across the data, as the quarterback's weight increases so does his fantasy points per game. His turnovers (interceptions plus fumbles lost) also tend to decrease. These are both positive indications of success for a quarterback with a higher weight.
+
+![FPPG v Wt](plots/qb_fppg_wt.png)
+![TO v Wt](plots/qb_to_wt.png)
+
+The quarterback's broad jump was truly only indicative of turnover-related statistics. A longer broad jump leads to more fumbles lost and less interceptions - dueling results for the quarterback's success. The increase in fumbles lost makes sense, as a more athletic quarterback will tend to run the ball more, leading to more fumbles. This could also cause a less reliable, or more wreckless arm which causes the spike in interceptions.
+
+
+![Fumbles v Broad](plots/qb_fum_br.png)
+![Int v Broad](plots/qb_int_br.png)
+
+Putting these variables together was no help. There. was no evident relationship between a quarterback's combined weight/broad jump and statistics.
+
+![FPPG v Weight/Broad](plots/qb_fp_br_wt.png)
+
+**The Bottom Line:** A quarterback that weighs more will tend to score more fantasy points and turn the ball over less. A quarterback with a longer broad jump will turn the ball over more often. 
+
 ## References
 
 ::: {.callout-tip icon=false}

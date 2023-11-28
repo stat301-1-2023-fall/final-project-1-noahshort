@@ -67,8 +67,82 @@ We see that 401 observations have no height, weight, or workout type recorded. T
 
 ## Explorations
 
+### Univariate
+
+After looking at the univariate distributions of most of the variables in the data, there were a few ideas I wanted to explore. I started by looking at the positions of the players to get a general idea of which position(s) dominate the data. The answer to that turned out to be wide receivers, followed by running backs, tight ends, and quarterbacks before the count quickly drops below 50. This is important to keep in mind when contextualizing the data by position later on. 
+
+![Positional Breakdown](plots/positional.png)
+
+Next, I looked into the draft results for the players based on the type of workout their results came from. Important to note is the loss of 400 observations from not having workout data. It turns out that the type of workout does not seem to have much of an affect on the draft results of the player, as about half of the participants from each workout setting were drafted.
+
+```{r}
+#| label: draft breakdown
+drafted <- per_game |> 
+  filter(!is.na(type)) |>
+  mutate(
+    drafted = if_else(drafted_team == "FA", "NO", "YES"),
+    .before = 1
+  ) 
+draftedt <- drafted |> 
+  summarize(
+    .by = c(type, drafted),
+    n = n()
+  )
+
+kable(draftedt)
+```
 
 
+![Draft Breakdown](plots/drafted.png)
+
+Lastly, the statistical variable with the most interesting univariate distribution was that of targets per game, or the number of times a player was targeted with a pass from the quarterback per game. After filtering out observations with 0 targets per game, meaning 0 across all 4 years, the peaks of the distribution are interesting. There is a huge spike at 1 target, which likely comes from players with a very low number of games played (maybe even 1) who only received 1 target each game. The overall center of the distribution is around 2 targets per game, and there are 25 or more players in each 0.2 tpg bin up to 3.6 targets. Then the data flattens and skews in the positive direction up to a couple of receivers who received 10+ targets per game: a huge number over several years if these players have many games played. 
+
+![Target Breakdown](plots/targets.png)
+
+### Workout Leads by Position
+
+The next step in my efforts is pinpointing which workout metrics are most indicative of success. To determine this, I generated violin plots for each workout metric by position. There are two things I looked for in these plots: 
+1) A skinny plot, as it indicates a small window of success in terms of becoming an NFL player.
+2) A significantly different plot compared to other positions, as it means that metric has a special significance for that position.
+
+After investigating these plots, there are 5 that I decided to look at: height, weight, forty yard dash, shuttle run, and the broad jump. Each plot is below.
+
+
+Tight ends are of interest for the height variable. This distribution is fascinating and it is skinnier than that of the other positions.
+
+![Height](plots/workout_violin_height.png)
+
+The weights of quarterbacks and tight ends are most interesting, as their distributions are less spread out than the others.
+
+![Weight](plots/workout_violin_weight.png)
+
+The forty yard dash is most relevant for running backs and wide receivers, as evidenced by their relatively skinny violin plots.
+
+![Forty](plots/workout_violin_forty.png)
+
+The distribution of shuttle run times is tighter for running backs, so I used this metric to investigate the ball carriers.
+
+![Shuttle](plots/workout_violin_shuttle.png)
+
+Broad jumps seem tight for everyone, but especially tight for running backs and wide receivers. I decided to look into all positions in the context of the broad jump.
+
+![Broad](plots/workout_violin_broad.png)
+
+To sum things up, here are the football positions I'm looking at and the variables I chose to investigate for each:
+
+Quarterback: Weight, Broad Jump
+
+Running Back: Shuttle Run, Forty Yard Dash, Broad Jump
+
+Wide Receiver: Forty Yard Dash, Broad Jump
+
+Tight End: Height, Weight, Broad Jump
+
+
+### QB: The Signal Caller
+I decided to start with the position I thought I would have the least luck with in terms of discovering trends. So many of the quarterback's duties are completely unrelated to his physical ability, making me skeptical of how indicative weight and broad jump would be of success. Luckily for me, there were some trends to look at. 
+
+![FPPG v Wt](plots/qb_fppg_wt.png)
 
 
 ## References
