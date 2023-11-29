@@ -210,6 +210,29 @@ As expected given our last result, the combination of forty time and broad jump 
 
 My final position of interest is the tight end. The metrics I look at for tight ends are height and weight. These variables are vital to tight ends because they don't just catch the ball, they have to block as well. 
 
+The distribution of tight end height was visibly different than the other positions on the violin plot. A bar plot of height explains this difference. The heights of tight ends round to the nearest whole number, which is different from the other positions and leads to a spikier plot.
+
+
+![Height](plots/te_ht.png)
+
+Looking further at height, I noticed a trend across many of the receiving variables. The majority of observations fall between 74 and 78 inches. The statistics are increasing in this range but lower at the extremes. Fantasy points per game is shown below. This implies a "goldilocks" trend, in that there is a happy medium for the height of tight ends that leads to more success on the field.
+
+![FPPG v Height](plots/te_fppg_ht.png)
+
+This "happy medium" persists in the weight dimension as well. Statistics such as fantasy points and receiving touchdowns per game are increasing in weight up to around 250 pounds, then a sharp decrease occurs and the trend line flattens out or slightly increases. Overall, it seems that tight ends do best at around 78 inches and 245 pounds. 
+
+
+![FPPG v Weight](plots/te_fppg_wt.png)
+![Rec TD v Weight](plots/te_rectd_wt.png)
+
+The tile plot of tight end fantasy points per game versus height and weight is interesting. It appears that increases in both metrics (the upper right region of the plot) lead to more volatility in fantasy points per game, as the tiles are darker and lighter compared to a medium shade in the lower left region. Similar to running backs, this likely has to do with the role a small tight end plays compared to a larger one: a smaller tight end will play more like a wide receiver while a larger one could block most of the time OR score a lot of touchdowns near the goal line. 
+
+
+![FPPG v Height/Weight](plots/te_fppg_wt_ht.png)
+
+**The Bottom Line:** The height and weight of tight ends is not a simple matter of increasing or decreasing productivity. There is an ideal range for performance that is around 240-250 pounds in weight and 74-78 inches in height. Increases in both metrics also tend to increase the volatility of a tight end's fantasy output.
+
+
 
 ## References
 

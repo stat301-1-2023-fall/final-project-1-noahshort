@@ -333,3 +333,61 @@ wr_tar_40_broad <- pg |>
 ggsave(filename = "wr_tar_40_broad.png", wr_tar_40_broad, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
 
 
+#TE height 
+
+te_ht <- pg |> 
+  filter(position == "TE" & !is.na(height)) |> 
+  ggplot(aes(height)) +
+  geom_histogram(binwidth = 0.5, boundary = 72, fill = "red4") +
+  labs(title = "Univariate Distribution of Tight End Height",
+       x = "Height (in)",
+       y = "Count")
+ggsave(filename = "te_ht.png", te_ht, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+
+te_fppg_ht <- pg |> 
+  filter(position == "TE" & !is.na(height)) |> 
+  ggplot(aes(height, fantasy_points)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Tight End Fantasy Points per Game vs Height",
+      x = "Height (in)",
+      y = "Fantasy Points per Game")
+ggsave(filename = "te_fppg_ht.png", te_fppg_ht, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+#TE weight
+te_fppg_wt <- pg |> 
+  filter(position == "TE" & !is.na(weight)) |> 
+  ggplot(aes(weight, fantasy_points)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Tight End Fantasy Points per Game vs Weight",
+       x = "Weight (lbs)",
+       y = "Fantasy Points per Game")
+ggsave(filename = "te_fppg_wt.png", te_fppg_wt, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+
+te_rectd_wt <- pg |> 
+  filter(position == "TE" & !is.na(weight)) |> 
+  ggplot(aes(weight, receiving_touchdowns)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Tight End Receiving Touchdowns per Game vs Weight",
+       x = "Weight (lbs)",
+       y = "Touchdowns per Game")
+ggsave(filename = "te_rectd_wt.png", te_rectd_wt, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+#Te height and weight
+
+te_fppg_wt_ht <- pg |> 
+  filter(position == "TE" & !is.na(weight) & !is.na(height)) |> 
+  ggplot(aes(x = cut(height, breaks = c(70, 72, 74, 76, 78, 80, 82)), 
+             y = cut(weight, breaks = c(210, 220, 230, 240, 250, 260, 270, 280)), 
+             fill = fantasy_points)) +
+  geom_tile() +
+  labs(title = "Tight End Fantasy Points per Game vs Height and Weight",
+       x = "Height (in)",
+       y = "Weight (lbs)",
+       fill = "Fantasy Points per Game"
+  )
+ggsave(filename = "te_fppg_wt_ht.png", te_fppg_wt_ht, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
