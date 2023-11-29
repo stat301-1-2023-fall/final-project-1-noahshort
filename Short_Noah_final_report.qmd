@@ -124,7 +124,7 @@ The distribution of shuttle run times is tighter for running backs, so I used th
 
 ![Shuttle](plots/workout_violin_shuttle.png)
 
-Broad jumps seem tight for everyone, but especially tight for running backs and wide receivers. I decided to look into all positions in the context of the broad jump.
+Broad jumps look tightly spread for everyone, so to keep things consistent (2 metrics to analyze for each position) I will look at the broad jumps of quarterbacks and wide receivers.
 
 ![Broad](plots/workout_violin_broad.png)
 
@@ -132,20 +132,19 @@ To sum things up, here are the football positions I'm looking at and the variabl
 
 Quarterback: Weight, Broad Jump
 
-Running Back: Shuttle Run, Forty Yard Dash, Broad Jump
+Running Back: Shuttle Run, Forty Yard Dash
 
 Wide Receiver: Forty Yard Dash, Broad Jump
 
-Tight End: Height, Weight, Broad Jump
+Tight End: Height, Weight
 
 
 ### QB: The Signal Caller
 I decided to start with the position I thought I would have the least luck with in terms of discovering trends. So many of the quarterback's duties are completely unrelated to his physical ability, making me skeptical of how indicative weight and broad jump would be of success. Luckily for me, there were some trends to look at.
 
-While not completely consistent across the data, as the quarterback's weight increases so does his fantasy points per game. His turnovers (interceptions plus fumbles lost) also tend to decrease. These are both positive indications of success for a quarterback with a higher weight.
+While not completely consistent across the data, as the quarterback's weight increases so does his fantasy points per game, which is a positive indication of success for a quarterback with a higher weight.
 
 ![FPPG v Wt](plots/qb_fppg_wt.png)
-![TO v Wt](plots/qb_to_wt.png)
 
 The quarterback's broad jump was truly only indicative of turnover-related statistics. A longer broad jump leads to more fumbles lost and less interceptions - dueling results for the quarterback's success. The increase in fumbles lost makes sense, as a more athletic quarterback will tend to run the ball more, leading to more fumbles. This could also cause a less reliable, or more wreckless arm which causes the spike in interceptions.
 
@@ -153,11 +152,18 @@ The quarterback's broad jump was truly only indicative of turnover-related stati
 ![Fumbles v Broad](plots/qb_fum_br.png)
 ![Int v Broad](plots/qb_int_br.png)
 
-Putting these variables together was no help. There. was no evident relationship between a quarterback's combined weight/broad jump and statistics.
+Putting these variables together was no help. There. was no evident relationship between a quarterback's combined weight/broad jump and their statistics.
 
 ![FPPG v Weight/Broad](plots/qb_fp_br_wt.png)
 
-**The Bottom Line:** A quarterback that weighs more will tend to score more fantasy points and turn the ball over less. A quarterback with a longer broad jump will turn the ball over more often. 
+**The Bottom Line:** A quarterback that weighs more will tend to score more fantasy points. A quarterback with a longer broad jump will turn the ball over more often. 
+
+### RB: Power and Speed
+
+The running back position has gained notoriety recently for how replaceable many think they are. All they do is run hard, right? Let's see what the data say (shuttle run and 40 yard dash, specifically). 
+
+
+
 
 ## References
 

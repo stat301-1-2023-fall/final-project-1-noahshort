@@ -151,10 +151,13 @@ pg |>
 
 qb_fp_br_wt <- pg |> 
   filter(position == "QB" & !is.na(broad) & !is.na(weight) & broad > 30) |> 
-  ggplot(aes(x = cut(broad, breaks = c(30, 100, 105, 110, 115, 120, 125, 130)), 
-             y = cut(weight, breaks = c(200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250)), 
+  ggplot(aes(x = as.numeric(cut(broad, breaks = c(30, 100, 105, 110, 115, 120, 125, 130))), 
+             y = as.numeric(cut(weight, breaks = c(200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250))), 
              fill = fantasy_points)) +
-  geom_tile()
+  geom_tile() +
+  labs(title = "Quarterback Fantasy Points per Game vs Broad Jump and Weight",
+       x = "Broad Jump (in)",
+       y = "Weight (lbs)")
 ggsave(filename = "qb_fp_br_wt.png", qb_fp_br_wt, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
 
 
@@ -184,5 +187,97 @@ pg |>
   geom_tile()
 
 #Done with QBs
+
+#RB - shuttle run
+
+pg |> 
+  filter(position == "RB" & !is.na(shuttle)) |> 
+  ggplot(aes(shuttle, fantasy_points)) +
+  geom_point() +
+  geom_smooth(method = "loess")
+
+pg |> 
+  filter(position == "RB" & !is.na(shuttle)) |> 
+  ggplot(aes(shuttle, rush_yards)) +
+  geom_point() +
+  geom_smooth(method = "loess")
+
+rb_td_shuttle <- pg |> 
+  filter(position == "RB" & !is.na(shuttle)) |> 
+  mutate(tds = rush_touchdowns + receiving_touchdowns) |> 
+  ggplot(aes(shuttle, tds)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Running Back Touchdowns per Game vs Shuttle Run",
+       x = "Shuttle Run (s)",
+       y = "Touchdowns per Game")
+ggsave(filename = "rb_td_shuttle.png", rb_td_shuttle, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+
+pg |> 
+  filter(position == "RB" & !is.na(shuttle)) |> 
+  ggplot(aes(shuttle, rush_touchdowns)) +
+  geom_point() +
+  geom_smooth(method = "loess") 
+
+rb_tar_shuttle <- pg |> 
+  filter(position == "RB" & !is.na(shuttle)) |> 
+  ggplot(aes(shuttle, targets)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Running Back Targets per Game vs Shuttle Run",
+       x = "Shuttle Run (s)",
+       y = "Targets per Game")
+ggsave(filename = "rb_tar_shuttle.png", rb_tar_shuttle, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+
+
+rb_tar_fppg <- pg |> 
+  filter(position == "RB" & !is.na(shuttle)) |> 
+  ggplot(aes(targets, fantasy_points)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Running Back Fantasy Points per Game vs Targets per Game",
+       x = "Targets per Game",
+       y = "Fantasy Points per Game")
+ggsave(filename = "rb_tar_fppg.png", rb_tar_fppg, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+#RB - forty
+
+rb_40_fppg <- pg |> 
+  filter(position == "RB" & !is.na(forty_dash)) |> 
+  ggplot(aes(forty_dash, fantasy_points)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Running Back Fantasy Points per Game vs Forty Yard Dash Time",
+      x = "Forty Time (s)",
+      y = "Fantasy Points per Game")
+ggsave(filename = "rb_40_fppg.png", rb_40_fppg, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+
+rb_40_ry <- pg |> 
+  filter(position == "RB" & !is.na(forty_dash)) |> 
+  ggplot(aes(forty_dash, rush_yards)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Running Back Rushing Yards per Game vs Forty Yard Dash Time",
+       x = "Forty Time (s)",
+       y = "Rushing Yards per Game")
+ggsave(filename = "rb_40_ry.png", rb_40_ry, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+#RB - forty and shuttle
+
+breaks <- c(4.3, 4.35, 4.4, 4.45, 4.5, 4.55, 4.6, 4.65, 4.7, 4.75, 4.8)
+rb_shuttle_40_tar <- pg |> 
+  filter(position == "RB" & !is.na(forty_dash) & !is.na(shuttle)) |> 
+  mutate(tds = rush_touchdowns + receiving_touchdowns) |> 
+  ggplot(aes(x = as.numeric(cut(forty_dash, breaks = c(4.3, 4.35, 4.4, 4.45, 4.5, 4.55, 4.6, 4.65, 4.7, 4.75, 4.8))), 
+             y = as.numeric(cut(shuttle, breaks = c(3.9, 4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7))), 
+             fill = targets)) +
+  geom_tile() +
+    labs(title = "Running Back Targets per Game by Shuttle and Forty Yard Dash Times",
+       x = "Forty Yard Dash Time (s)",
+       y = "Shuttle Run Time (s)")
+ggsave(filename = "rb_shuttle_40_tar.png", rb_shuttle_40_tar, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
 
 
