@@ -151,8 +151,8 @@ pg |>
 
 qb_fp_br_wt <- pg |> 
   filter(position == "QB" & !is.na(broad) & !is.na(weight) & broad > 30) |> 
-  ggplot(aes(x = as.numeric(cut(broad, breaks = c(30, 100, 105, 110, 115, 120, 125, 130))), 
-             y = as.numeric(cut(weight, breaks = c(200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250))), 
+  ggplot(aes(x = cut(broad, breaks = c(30, 100, 110, 120, 130)), 
+             y = cut(weight, breaks = c(200, 210, 220, 230, 240, 250)), 
              fill = fantasy_points)) +
   geom_tile() +
   labs(title = "Quarterback Fantasy Points per Game vs Broad Jump and Weight",
@@ -267,12 +267,11 @@ ggsave(filename = "rb_40_ry.png", rb_40_ry, path = "~/Desktop/stat-301-1/final_p
 
 #RB - forty and shuttle
 
-breaks <- c(4.3, 4.35, 4.4, 4.45, 4.5, 4.55, 4.6, 4.65, 4.7, 4.75, 4.8)
-rb_shuttle_40_tar <- pg |> 
+rb_shuttle_40_tar <-  pg |> 
   filter(position == "RB" & !is.na(forty_dash) & !is.na(shuttle)) |> 
   mutate(tds = rush_touchdowns + receiving_touchdowns) |> 
-  ggplot(aes(x = as.numeric(cut(forty_dash, breaks = c(4.3, 4.35, 4.4, 4.45, 4.5, 4.55, 4.6, 4.65, 4.7, 4.75, 4.8))), 
-             y = as.numeric(cut(shuttle, breaks = c(3.9, 4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7))), 
+  ggplot(aes(x = cut(forty_dash, breaks = c(4.3, 4.4, 4.5, 4.6, 4.7, 4.8)), 
+             y = cut(shuttle, breaks = c(3.9, 4.1, 4.3, 4.5, 4.7)), 
              fill = targets)) +
   geom_tile() +
     labs(title = "Running Back Targets per Game by Shuttle and Forty Yard Dash Times",

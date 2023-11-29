@@ -33,7 +33,7 @@ from: markdown+emoji
 
 This exploratory data analysis aims to look at potential links between player performance in pre-draft workouts and their statistical performance across the four most recent, full NFL seasons (2019-2022). This analysis was motivated by my intense interest and competitive drive in the gauntlet known as Fantasy Football; namely, the short-term outlook for my Dynasty team (a special format of league where each participant's roster stays the same year-over-year). I will have several first-round rookie selections this Spring and want to find out what I should specifically be looking for leading up to draft day. 
 
-The data used in this analysis all comes from Rotowire, a fantasy sports hub for news, data, and discourse. I use two types of data: workout data and statistical data. The data is very reliable due to its wide-spanning use over multiple media platforms, awards presentations, and gambling relevance! Here are links to each of the data sources:
+The data used in this analysis all comes from Rotowire, a fantasy sports hub for news, data, and discourse. I use two types of data: workout data and statistical data. The data is very reliable due to its wide-spanning use over multiple media platforms, awards presentations, and gambling relevance! Data sources are linked in the References section.
 
 
 ## Data Overview and Quality
@@ -152,7 +152,7 @@ The quarterback's broad jump was truly only indicative of turnover-related stati
 ![Fumbles v Broad](plots/qb_fum_br.png)
 ![Int v Broad](plots/qb_int_br.png)
 
-Putting these variables together was no help. There. was no evident relationship between a quarterback's combined weight/broad jump and their statistics.
+Putting these variables together was no help. There was no evident relationship between a quarterback's combined weight/broad jump and their statistics.
 
 ![FPPG v Weight/Broad](plots/qb_fp_br_wt.png)
 
@@ -230,9 +230,34 @@ The tile plot of tight end fantasy points per game versus height and weight is i
 
 ![FPPG v Height/Weight](plots/te_fppg_wt_ht.png)
 
-**The Bottom Line:** The height and weight of tight ends is not a simple matter of increasing or decreasing productivity. There is an ideal range for performance that is around 240-250 pounds in weight and 74-78 inches in height. Increases in both metrics also tend to increase the volatility of a tight end's fantasy output.
+**The Bottom Line:** The height and weight of tight ends is not a simple matter of increasing or decreasing productivity. There is an ideal range for fantasy points and receiving touchdowns around 240-250 pounds in weight and 74-78 inches in height. Increases in both metrics also tend to increase the volatility of a tight end's fantasy output.
 
 
+## Conclusion
+
+Fantasy football is a constantly evolving game; data is at the forefront of new strategies and ways to play. With a bit of personal skin in the game, I set out to discover what I should look for when scouting this year's rookies at their combine or pro day workouts, as the type of workout has no indication of a player's likelihood of getting drafted. 
+
+The targets per game statistic was most interesting at the start of my exploration, and it stayed relevant throughout the project.
+
+Breaking down the workout metrics by positions of interest, each position had two metrics deemed most interesting from the outset:
+
+Quarterback: Weight and Broad Jump
+
+Running Back: Shuttle Run and Forty Yard Dash
+
+Wide Receiver: Forty Yard Dash and Broad Jump
+
+Tight End: Height and Weight
+
+For quarterbacks, heavier is better as a higher weight leads to more fantasy scoring per game. A longer broad jump leads to more turnovers, which checks out as athletic signal-callers will be more inclined to run the ball.
+
+The running back exploration was all about speed and explosiveness. Quicker times in the shuttle run lead to more targets as a receiver (which tend to turn into fantasy points) and less touchdowns overall. A quicker time in the forty yard dash indicates more rushing yards and fantasy points per game. Low times in both also leads to more targets. 
+
+It's all about the forty yard dash for wide receivers. A quick forty leads to more fantasy points and receiving touchdowns per game.
+
+A dive into the tight end position led to an unprecedented result: there is an ideal range for both height (74-78 inches) and weight (240-250 pounds). Tight ends in this "goldilocks" area tend to score more fantasy points and score more touchdowns. A larger tight end will be more volatile in his production.
+
+Numbers can only tell so much of the story, as an individual player's strengths and weaknesses will be more told by how he fits into his specific team. But, when choosing between two seemingly equal players on fantasy draft day, these conclusions are too grand to ignore. 
 
 ## References
 
