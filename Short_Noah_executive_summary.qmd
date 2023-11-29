@@ -1,0 +1,73 @@
+---
+title: "Executive Summary: Relations Between NFL Prospect Workout Metrics and Fantasy Production"
+subtitle: |
+  | Final Project 
+  | Data Science 1 with R (STAT 301-1)
+author: "Noah Short"
+date: today
+
+format:
+  html:
+    toc: true
+    embed-resources: true
+    code-fold: show
+    link-external-newwindow: true
+
+echo: false
+execute:
+  warning: false
+
+from: markdown+emoji 
+---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[My Final Project Repo Link](https://github.com/stat301-1-2023-fall/final-project-1-noahshort.git)
+
+:::
+
+## Purpose
+
+I currently hold 7 draft selections in the first 3 rounds of my Dynasty Fantasy Football Rookie Draft that will be held this summer. No matter how many articles are written and mock drafts carried out, I'd like to have inclinations backed by my own data explorations when selecting players. So, I dove into the relationship between various workout metrics and the fantasy performance of players over the last 4 full NFL seasons. 
+
+## Findings
+
+To start, the type of workout does not matter when it comes to getting drafted. Team executives draft players who workout at the official Draft Combine and their school's Pro Day at a similar clip. 
+
+One stat that holds a unique significance is that of targets per game. It indicates success for three positions of interest: running backs, wide receivers, and tight ends. 
+
+After looking at distributions of each workout metric split by position, here are the metrics that provide the greatest lead for each position:
+
+Quarterback: Weight, Broad Jump
+
+Running Back: Shuttle Run, Forty Yard Dash
+
+Wide Receiver: Forty Yard Dash, Broad Jump
+
+Tight End: Height, Weight
+
+I investigated the bivariate relationship between each of these workout metrics and the relevant passing, rushing, and receiving statistics for each position. Then, I combined the workout metrics and did the same using multivariate analysis to see if there was an even stronger relationship when both metrics are taken into account. Here are my findings for each position:
+
+QB: A quarterback that weighs more will tend to score more fantasy points. A quarterback with a longer broad jump will fumble more often but throw fewer interceptions. 
+
+RB: Targets per game have a unique importance for running backs, as they produce fantasy points but not all running backs catch the ball. A faster shuttle run leads to more targets from the quarterback and less touchdowns. A faster forty yard dash leads to more rushing yards and more fantasy points. Having low times in both exercises leads to slightly more targets received.
+
+WR: There is a reason the forty yard dash is so highly valued in the scouting process: it leads to success. Wide receivers with lower forty times end up scoring more fantasy points and touchdowns.
+
+TE: The height and weight of tight ends is not a simple matter of increasing or decreasing productivity. There is an ideal range for fantasy points and receiving touchdowns around 240-250 pounds in weight and 76-78 inches in height. Increases in both metrics also tend to increase the volatility of a tight end's fantasy output.
+
+As always, data can only tell so much of the story. But, when taken in context, these findings are sure to provide greater confidence when making selections on draft day.
+
+## References
+
+::: {.callout-tip icon=false}
+
+## Links to Data Sources
+
+[Workout Data](https://www.rotowire.com/football/draft-workout-stats.php)
+
+[Statistical Data](https://www.rotowire.com/football/player-stats.php?type=fantasy)
+
+:::
