@@ -185,6 +185,32 @@ Multivariate analysis of cuts of both shuttle and forty time were not very indic
 
 **The Bottom Line:** A faster shuttle run leads to more targets from the quarterback and less touchdowns. A faster forty yard dash leads to more rushing yards and more fantasy points. Having low times in both exercises leads to slightly more targets received.
 
+### WR: The Most Physically Diverse
+Next up is wide receiver, a position that can see success and a wide variety of heights and weights. We see here if data on the forty yard dash and broad jump are indicative of success. There are very few receivers who record other stats, so I focus solely on receiving stats.
+
+It turns out that the forty yard dash is the only metric that helps tell a story about wide receivers. A slower forty time leads to less fantasy points per game and less receiving touchdowns per game. Simply put: being fast makes wide receivers better.
+
+![FPPG v 40](plots/wr_fppg_40.png)
+
+![Rec TDs v 40](plots/wr_rectd_40.png)
+
+The broad jump was not indicative of much at all. The plot below shows fantasy points per game for wide receivers versus their broad jump and for much of it, fantasy points is increasing in the broad jump which does not make much sense. 
+
+
+![FPPG v Broad](plots/wr_fppg_broad.png)
+
+As expected given our last result, the combination of forty time and broad jump wasn't indicative of much either. Below is the tile plot for targets versus forty time and broad jump. Not much cooking here.
+
+![Targets v 40/Broad](plots/wr_tar_40_broad.png)
+
+**The Bottom Line:** There is a reason the forty yard dash is so highly valued in the scouting process: it leads to success. Wide receivers with lower forty times end up scoring more fantasy points and touchdowns. 
+
+
+### TE: More than Meets the Eye
+
+My final position of interest is the tight end. The metrics I look at for tight ends are height and weight. These variables are vital to tight ends because they don't just catch the ball, they have to block as well. 
+
+
 ## References
 
 ::: {.callout-tip icon=false}
