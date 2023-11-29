@@ -52,7 +52,7 @@ drafted <- per_game |>
 draftedp <- drafted |> 
   ggplot(aes(fill = drafted, x = type, y = after_stat(count))) +
   geom_bar(position = "stack", stat = "count") +
-  labs(title = "Workout Type", x = "Setting", y = "Proportion", fill = "Was Player Drafted?") 
+  labs(title = "Workout Type", x = "Setting", y = "Count", fill = "Was Player Drafted?") 
 ggsave("drafted.png", draftedp, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
 
 drafted |> 

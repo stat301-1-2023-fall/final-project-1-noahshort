@@ -31,18 +31,16 @@ from: markdown+emoji
 
 ## Introduction
 
-This exploratory data analysis aims to look at potential links between player performance in pre-draft workouts and their statistical performance across the four most recent, full NFL seasons (2019-2022). This analysis was motivated by my intense interest and competitive drive in the gauntlet known as Fantasy Football; namely, the short-term outlook for my Dynasty team (a special format of league where each participant's roster stays the same year-over-year). I will have several first-round rookie selections this Spring and want to find out what I should specifically be looking for leading up to draft day. 
+This exploratory data analysis aims to look at potential links between player performance in pre-draft workouts and their statistical performance across the four most recent, full NFL seasons (2019-2022). This analysis was motivated by my intense interest and competitive drive in the gauntlet known as Fantasy Football; namely, the short-term outlook for my Dynasty team (a special format of league where each participant's roster stays the same year-over-year). I will have several first-round rookie selections this summer and want to find out what I should specifically be looking for leading up to draft day. 
 
-The data used in this analysis all comes from Rotowire, a fantasy sports hub for news, data, and discourse. I use two types of data: workout data and statistical data. The data is very reliable due to its wide-spanning use over multiple media platforms, awards presentations, and gambling relevance! Data sources are linked in the References section.
+The data used in this analysis all comes from Rotowire, a fantasy sports hub for news, data, and discourse. I use two types of data: workout data and statistical data. The data is very reliable due to its wide-spanning use over multiple media platforms, awards presentations, and gambling relevance. Data sources are linked in the References section.
 
 
 ## Data Overview and Quality
 
-A concise high level overview of the dataset(s) being explored. Description of the dataset(s) that covers basics: size, number of observations, number, of variables, variable types, and discussion of any quality issues (especially missingness and how it may impact the analysis). Highlight any important data collection issues or concerns. If over-technical, but important, then place technical details in Appendix: technical info.
+Starting with the statistical data, I used 12 data sets in total: 3 for each of 4 years, broken down by receiving, rushing, and passing stats. As an example, the 2019 passing stats dataset includes the FULL stats (passing, rushing, and receiving) for each player that RECORDED a PASSING stat in 2019. This means that each of these data sets had the same variables: name, position, and 17 statistical metrics. The passing stats tended to have around 100 observations, rushing had around 350, and receiving had roughly 500. There was a lot of overlap across these data sets as most players recorded stats in multiple years. All variables were characters, so I converted the statistics to numerics and the position to a factor. Missingness is a non-issue in the statistical data.
 
-Starting with the statistical data, I used 12 data sets in total: 3 for each year broken down by receiving, rushing, and passing stats. As an example, the 2019 passing stats dataset included the FULL stats (passing, rushing, and receiving) for each player that RECORDED a PASSING stat in 2019. This means that each of these data sets had the same variables: name, position, and 17 statistical metrics. The passing stats tended to have around 100 observations, rushing had around 350, and receiving had roughly 500. There was a lot of overlap across these data sets as most players recorded stats in multiple years. All variables were characters, so I converted the statistics to numerics and the position to a factor. Missingness is a non-issue in the statistical data.
-
-The workout data was made up of 4 data sets, one for each of the positions: quarterback, wide receiver, running back, and tight end. I limited myself to these positions for two reasons: a) these are the fantasy-relevant positions and b) these positions are the ones likely to record stats in-game. In total, the data included 1,728 observations, where each was a player's workout performance. The variables were, again, mostly characters, so I converted 10 metrics to numerics, created a factor for whether the workout was at the official combine (held by the NFL) or a pro day (held by the player's school). I also maintained the year of the workout. One fun data analysis-related note is that each of the exercises also includes a percentile metric based on where the player falls all-time for his position. This was also converted to a numeric. Missingness is large in the workout data because not all players complete all exercises. For example, very few quarterbacks complete the bench press because of the strain it puts on the shoulder.
+The workout data was made up of 4 data sets, one for each of the positions: quarterback, wide receiver, running back, and tight end. I limited myself to these positions for two reasons: a) these are the fantasy-relevant positions and b) these positions are the ones likely to record stats in-game. In total, the data included 1,728 observations, where each was a player's workout performance. The variables were, again, mostly characters, so I converted 10 metrics to numerics and created a factor for whether the workout was at the official combine (held by the NFL) or a pro day (held by the player's school). I also maintained the year of the workout. One fun data analysis-related note is that each of the exercises also includes a percentile metric based on where the player falls all-time for his position. This was also converted to a numeric. Missingness is large in the workout data because not all players complete all exercises. For example, very few quarterbacks complete the bench press because of the strain it puts on the shoulder.
 
 After much data wrangling and tidying, my final frame contains 1,083 observations (players) and 38 variables. 3 of these are characters (name, drafted_team and playing_team), 2 are factors (position and workout_type) and 33 are numerics. 16 of these numerics are the player's statistics between 2019 and 2022, 16 are metrics from their workouts before the draft, and another is the year they were drafted. Here is the missing variable report:
 
@@ -63,13 +61,13 @@ kable(miss_var_summary(total) |> filter(n_miss > 0))
 
 ```
 
-We see that 401 observations have no height, weight, or workout type recorded. This means that 401 players in our data have no workout data on file. We will explore the implications of this early in our explorations. Otherwise, the missingness of each of the exercises and corresponding percentiles is due to these players skipping these exercises during their workouts, which was expected. 
+We see that 401 observations have no height, weight, or workout type recorded. This means that 401 players in our data have no workout data on file. Otherwise, the missingness of each of the exercises and corresponding percentiles is due to these players skipping these exercises during their workouts, which was expected. 
 
 ## Explorations
 
 ### Univariate
 
-After looking at the univariate distributions of most of the variables in the data, there were a few ideas I wanted to explore. I started by looking at the positions of the players to get a general idea of which position(s) dominate the data. The answer to that turned out to be wide receivers, followed by running backs, tight ends, and quarterbacks before the count quickly drops below 50. This is important to keep in mind when contextualizing the data by position later on. 
+After looking at the univariate distributions of most of the variables in the data, there were a few ideas I wanted to explore. I started by looking at the positions of the players to get a general idea of which position(s) dominate the data. The answer to that turned out to be wide receivers, followed by running backs, tight ends, and quarterbacks before the count quickly drops below 50 observations each. This is important to keep in mind when contextualizing the data by position later on. 
 
 ![Positional Breakdown](plots/positional.png)
 
@@ -95,7 +93,7 @@ kable(draftedt)
 
 ![Draft Breakdown](plots/drafted.png)
 
-Lastly, the statistical variable with the most interesting univariate distribution was that of targets per game, or the number of times a player was targeted with a pass from the quarterback per game. After filtering out observations with 0 targets per game, meaning 0 across all 4 years, the peaks of the distribution are interesting. There is a huge spike at 1 target, which likely comes from players with a very low number of games played (maybe even 1) who only received 1 target each game. The overall center of the distribution is around 2 targets per game, and there are 25 or more players in each 0.2 tpg bin up to 3.6 targets. Then the data flattens and skews in the positive direction up to a couple of receivers who received 10+ targets per game: a huge number over several years if these players have many games played. 
+Lastly, the statistical variable with the most interesting univariate distribution was that of targets per game, or the number of times a player was targeted with a pass from the quarterback per game. After filtering out observations with 0 targets per game across all 4 years, the peaks of the distribution are interesting. There is a huge spike at 1 target, which likely comes from players with a very low number of games played (maybe even 1) who only received 1 target each game. The overall center of the distribution is around 2 targets per game, and there are 25 or more players in each 0.2 targets-per-game bin up to 3.6 targets. Then the data flattens and skews in the positive direction up to a couple of receivers who received 10+ targets per game: a huge number over several years if these players have many games played. 
 
 ![Target Breakdown](plots/targets.png)
 
@@ -103,7 +101,8 @@ Lastly, the statistical variable with the most interesting univariate distributi
 
 The next step in my efforts is pinpointing which workout metrics are most indicative of success. To determine this, I generated violin plots for each workout metric by position. There are two things I looked for in these plots: 
 1) A skinny plot, as it indicates a small window of success in terms of becoming an NFL player.
-2) A significantly different plot compared to other positions, as it means that metric has a special significance for that position.
+2) A significantly different plot compared to other positions, as it means that metric has a special significance for that position. Generally, I'm looking at the spread of each distribution for each position to find relatively lower variance.
+
 
 After investigating these plots, there are 5 that I decided to look at: height, weight, forty yard dash, shuttle run, and the broad jump. Each plot is below.
 
@@ -128,7 +127,7 @@ Broad jumps look tightly spread for everyone, so to keep things consistent (2 me
 
 ![Broad](plots/workout_violin_broad.png)
 
-To sum things up, here are the football positions I'm looking at and the variables I chose to investigate for each:
+To sum things up, here are the football positions I looked at and the variables I chose to investigate for each:
 
 Quarterback: Weight, Broad Jump
 
@@ -146,7 +145,7 @@ While not completely consistent across the data, as the quarterback's weight inc
 
 ![FPPG v Wt](plots/qb_fppg_wt.png)
 
-The quarterback's broad jump was truly only indicative of turnover-related statistics. A longer broad jump leads to more fumbles lost and less interceptions - dueling results for the quarterback's success. The increase in fumbles lost makes sense, as a more athletic quarterback will tend to run the ball more, leading to more fumbles. This could also cause a less reliable, or more wreckless arm which causes the spike in interceptions.
+The quarterback's broad jump was truly only indicative of turnover-related statistics. A longer broad jump leads to more fumbles lost and less interceptions - dueling results for the quarterback's success. The increase in fumbles lost makes sense, as a more athletic quarterback will tend to run the ball more which leads to more fumbles and less passes thrown, meaning less opportunity for the defense to intercept the ball.
 
 
 ![Fumbles v Broad](plots/qb_fum_br.png)
@@ -156,13 +155,13 @@ Putting these variables together was no help. There was no evident relationship 
 
 ![FPPG v Weight/Broad](plots/qb_fp_br_wt.png)
 
-**The Bottom Line:** A quarterback that weighs more will tend to score more fantasy points. A quarterback with a longer broad jump will turn the ball over more often. 
+**The Bottom Line:** A quarterback that weighs more will tend to score more fantasy points. A quarterback with a longer broad jump will fumble more often but throw fewer interceptions. 
 
 ### RB: Power and Speed
 
 The running back position has gained notoriety recently for how replaceable many think they are. All they do is run hard, right? Let's see what the data say (shuttle run and 40 yard dash, specifically). 
 
-To start, running backs are unique to this project in that they often record lots of rushing AND receiving stats, but not all backs catch the ball a ton. This leads to a huge positive relationship between fantasy points and targets per game for running backs, exhibited below:
+To start, running backs are unique to this project in that they often record lots of rushing AND receiving stats, but not all backs catch the ball a ton. This leads to a greatly positive relationship between fantasy points and targets per game for running backs, exhibited below:
 
 ![FPPG v Targets](plots/rb_tar_fppg.png)
 
@@ -178,7 +177,7 @@ The forty yard dash shows some more predictable and surprisingly simple results.
 
 ![Rush Yards v 40](plots/rb_40_ry.png)
 
-Multivariate analysis of cuts of both shuttle and forty time were not very indicative for most statistics, but there appears to be a modest relationship in the targets metric. The tile plot below shows that the bottom left corner (faster shuttle and forty times) has slightly lighter tiles (more targets per game). This checks out with the earlier point that a quicker running back is able to create space for himself to catch passes and, as a result, score more fantasy points in the long run. 
+Multivariate analysis of cuts of both shuttle and forty time were not very indicative for most statistics, but there appears to be a modest relationship in the targets metric. The tile plot below shows that the bottom left corner (faster shuttle and forty times) has slightly lighter tiles (more targets per game). It seems that the relationship is stronger in the shuttle run dimension than that of the forty yard dash. This checks out with the earlier point that a more agile running back is able to create space for himself to catch passes and, as a result, score more fantasy points in the long run. 
 
 
 ![Targets v Shuttle/40](plots/rb_shuttle_40_tar.png)
@@ -186,15 +185,15 @@ Multivariate analysis of cuts of both shuttle and forty time were not very indic
 **The Bottom Line:** A faster shuttle run leads to more targets from the quarterback and less touchdowns. A faster forty yard dash leads to more rushing yards and more fantasy points. Having low times in both exercises leads to slightly more targets received.
 
 ### WR: The Most Physically Diverse
-Next up is wide receiver, a position that can see success and a wide variety of heights and weights. We see here if data on the forty yard dash and broad jump are indicative of success. There are very few receivers who record other stats, so I focus solely on receiving stats.
+Next up is wide receiver, a position that can see success and a wide variety of heights and weights. Here, I investigated whether data on the forty yard dash and broad jump are indicative of success. There are very few receivers who record other stats, so I focus solely on receiving stats.
 
-It turns out that the forty yard dash is the only metric that helps tell a story about wide receivers. A slower forty time leads to less fantasy points per game and less receiving touchdowns per game. Simply put: being fast makes wide receivers better.
+It turns out that the forty yard dash is the only metric that helps tell a story about wide receivers. A slower forty time leads to less fantasy points per game and less receiving touchdowns per game. Simply put: being fast makes wide receivers more productive.
 
 ![FPPG v 40](plots/wr_fppg_40.png)
 
 ![Rec TDs v 40](plots/wr_rectd_40.png)
 
-The broad jump was not indicative of much at all. The plot below shows fantasy points per game for wide receivers versus their broad jump and for much of it, fantasy points is increasing in the broad jump which does not make much sense. 
+The broad jump was not indicative of much at all. The plot below shows fantasy points per game for wide receivers versus their broad jump and for much of it, fantasy points are increasing in the broad jump which does not make much sense, athletically. 
 
 
 ![FPPG v Broad](plots/wr_fppg_broad.png)
@@ -215,7 +214,7 @@ The distribution of tight end height was visibly different than the other positi
 
 ![Height](plots/te_ht.png)
 
-Looking further at height, I noticed a trend across many of the receiving variables. The majority of observations fall between 74 and 78 inches. The statistics are increasing in this range but lower at the extremes. Fantasy points per game is shown below. This implies a "goldilocks" trend, in that there is a happy medium for the height of tight ends that leads to more success on the field.
+Looking further at height, I noticed a trend across many of the receiving variables. The majority of observations fall between 74 and 78 inches, and the statistics are increasing in this range but lower at the extremes. Fantasy points per game is shown below. This implies a "goldilocks" trend, in that there is a happy medium for the height of tight ends that leads to more success on the field.
 
 ![FPPG v Height](plots/te_fppg_ht.png)
 
@@ -230,7 +229,7 @@ The tile plot of tight end fantasy points per game versus height and weight is i
 
 ![FPPG v Height/Weight](plots/te_fppg_wt_ht.png)
 
-**The Bottom Line:** The height and weight of tight ends is not a simple matter of increasing or decreasing productivity. There is an ideal range for fantasy points and receiving touchdowns around 240-250 pounds in weight and 74-78 inches in height. Increases in both metrics also tend to increase the volatility of a tight end's fantasy output.
+**The Bottom Line:** The height and weight of tight ends is not a simple matter of increasing or decreasing productivity. There is an ideal range for fantasy points and receiving touchdowns around 240-250 pounds in weight and 76-78 inches in height. Increases in both metrics also tend to increase the volatility of a tight end's fantasy output.
 
 
 ## Conclusion
@@ -249,13 +248,13 @@ Wide Receiver: Forty Yard Dash and Broad Jump
 
 Tight End: Height and Weight
 
-For quarterbacks, heavier is better as a higher weight leads to more fantasy scoring per game. A longer broad jump leads to more turnovers, which checks out as athletic signal-callers will be more inclined to run the ball.
+For quarterbacks, heavier is better as a higher weight leads to more fantasy scoring per game. A longer broad jump leads to more fumbles and less interceptions, which checks out as athletic signal-callers will be more inclined to run the ball.
 
 The running back exploration was all about speed and explosiveness. Quicker times in the shuttle run lead to more targets as a receiver (which tend to turn into fantasy points) and less touchdowns overall. A quicker time in the forty yard dash indicates more rushing yards and fantasy points per game. Low times in both also leads to more targets. 
 
 It's all about the forty yard dash for wide receivers. A quick forty leads to more fantasy points and receiving touchdowns per game.
 
-A dive into the tight end position led to an unprecedented result: there is an ideal range for both height (74-78 inches) and weight (240-250 pounds). Tight ends in this "goldilocks" area tend to score more fantasy points and score more touchdowns. A larger tight end will be more volatile in his production.
+A dive into the tight end position led to an unprecedented result: there is an ideal range for both height (76-78 inches) and weight (240-250 pounds). Tight ends in this "goldilocks" area tend to score more fantasy points and score more touchdowns. A larger tight end will be more volatile in his production.
 
 Numbers can only tell so much of the story, as an individual player's strengths and weaknesses will be more told by how he fits into his specific team. But, when choosing between two seemingly equal players on fantasy draft day, these conclusions are too grand to ignore. 
 
