@@ -9,3 +9,5 @@ The data folder contains the data frames I crafted as well as the raw data in th
 The plots folder contains the plots I created to assist with visualizing my conclusions. There are subfolders of univariate plots and violin plots, which are basic plots generated with iteration to guide my explorations.
 
 All R script files in the general "final-project-1-noahshort" directory were used when creating the final report. I did my best to split these into univariate and multivariate explorations. 
+
+The qmd and htmls for both the final report and the executive summary can be found in the main "final-project-1-noahshort" folder
