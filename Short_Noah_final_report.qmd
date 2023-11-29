@@ -162,8 +162,28 @@ Putting these variables together was no help. There. was no evident relationship
 
 The running back position has gained notoriety recently for how replaceable many think they are. All they do is run hard, right? Let's see what the data say (shuttle run and 40 yard dash, specifically). 
 
+To start, running backs are unique to this project in that they often record lots of rushing AND receiving stats, but not all backs catch the ball a ton. This leads to a huge positive relationship between fantasy points and targets per game for running backs, exhibited below:
+
+![FPPG v Targets](plots/rb_tar_fppg.png)
+
+Bivariate analysis shows that running backs with quicker shuttle run times get more targets (which we now know leads to more fantasy point opportunity) but also score less touchdowns. This likely comes down to the role of the running back based on his athleticism. A quicker back will be able to get out in space and catch passes, but won't be able to drive through multiple linemen at the goal line for a score. 
+
+![Targets v Shuttle](plots/rb_tar_shuttle.png)
+
+![TDs v Shuttle](plots/rb_td_shuttle.png)
+
+The forty yard dash shows some more predictable and surprisingly simple results. A slower forty yard dash results in less fantasy points per game and less rushing yards per game. Frankly, faster sprint speed makes it easier to gain more yards and score more fantasy points.
+
+![FPPG v 40](plots/rb_40_fppg.png)
+
+![Rush Yards v 40](plots/rb_40_ry.png)
+
+Multivariate analysis of cuts of both shuttle and forty time were not very indicative for most statistics, but there appears to be a modest relationship in the targets metric. The tile plot below shows that the bottom left corner (faster shuttle and forty times) has slightly lighter tiles (more targets per game). This checks out with the earlier point that a quicker running back is able to create space for himself to catch passes and, as a result, score more fantasy points in the long run. 
 
 
+![Targets v Shuttle/40](plots/rb_shuttle_40_tar.png)
+
+**The Bottom Line:** A faster shuttle run leads to more targets from the quarterback and less touchdowns. A faster forty yard dash leads to more rushing yards and more fantasy points. Having low times in both exercises leads to slightly more targets received.
 
 ## References
 

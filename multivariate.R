@@ -280,4 +280,56 @@ rb_shuttle_40_tar <- pg |>
        y = "Shuttle Run Time (s)")
 ggsave(filename = "rb_shuttle_40_tar.png", rb_shuttle_40_tar, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
 
+#Done with RB
+
+#WR - forty and broad
+#WR forty
+
+wr_fppg_40 <- pg |> 
+  filter(position == "WR" & !is.na(forty_dash)) |> 
+  ggplot(aes(forty_dash, fantasy_points)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Wide Receiver Fantasy Points per Game vs Forty Yard Dash Time",
+       x = "Forty Time (s)",
+       y = "Fantasy Points per Game")
+ggsave(filename = "wr_fppg_40.png", wr_fppg_40, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+
+wr_rectd_40 <- pg |> 
+  filter(position == "WR" & !is.na(forty_dash) & forty_dash < 4.7) |>
+  ggplot(aes(forty_dash, receiving_touchdowns)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Wide Receiver Receiving Touchdowns per Game vs Forty Yard Dash Time",
+       x = "Forty Time (s)",
+       y = "Receiving Touchdowns per Game")
+ggsave(filename = "wr_rectd_40.png", wr_rectd_40, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+#WR Broad
+
+wr_fppg_broad <- pg |> 
+  filter(position == "WR" & !is.na(broad) & broad > 100) |>
+  ggplot(aes(broad, fantasy_points)) +
+  geom_point() +
+  geom_smooth(method = "loess", color = "red4") +
+  labs(title = "Wide Receiver Fantasy Points per Game vs Broad Jump",
+       x = "Broad Jump (in)",
+       y = "Fantasy Points per Game")
+ggsave(filename = "wr_fppg_broad.png", wr_fppg_broad, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
+#WR Broad and Forty
+
+
+wr_tar_40_broad <- pg |> 
+  filter(position == "WR" & !is.na(forty_dash) & !is.na(broad)) |> 
+  ggplot(aes(x = cut(forty_dash, breaks = c(4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8)), 
+             y = cut(broad, breaks = c(0, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 180)), 
+             fill = targets)) +
+  geom_tile() +
+  labs(title = "Wide Receiver Targets per Game by Broad Jump and Forty Yard Dash Times",
+       x = "Forty Yard Dash Time (s)",
+       y = "Broad Jump (in)")
+ggsave(filename = "wr_tar_40_broad.png", wr_tar_40_broad, path = "~/Desktop/stat-301-1/final_project/final-project-1-noahshort/plots")
+
 
