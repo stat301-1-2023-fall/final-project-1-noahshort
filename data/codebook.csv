@@ -1,0 +1,39 @@
+variables,descriptions
+name,name of player
+drafted_team,"team player was drafted to, FA indicates undrafted free agent"
+playing_team,team player most recently played for
+position,position of player
+games_played,total games played in most recent year recording a stat
+fantasy_points,fantasy points scored per game
+pass_completions,passes completed per game
+pass_attempts,passes attempted per game
+pass_yards,passing yards recorded per game
+pass_touchdowns,passing touchdowns recorded per game
+interceptions,interceptions thrown per game
+rush_attempts,number of times player carried the ball as a rusher per game
+rush_yards,rushing yards recorded per game
+rush_touchdowns,rushing touchdowns recorded per game
+receptions,receptions caught per game
+targets,passes attempted to the player per game
+receiving_yards,receiving yards recorded per game
+receiving_touchdowns,receiving touchdowns recorded per game
+total_fumbles,number of times player dropped the ball per game
+fumbles_lost,number of times player dropped the ball and the other team recovered per game
+year,year player worked out pre-draft
+type,type of workour player completed
+height,height of player in inches
+weight,weight of player in pounds
+arm,arm length of player in inches
+hand,hand length of player in inches
+forty_dash,forty yard dash (straight sprint) time in seconds
+forty_pct,percentile of forty yard dash time by position
+shuttle,shuttle run (sprint with cuts in multiple directions) time in seconds
+shuttle_pct,percentile of shuttle run time by position
+cone,cone drill (running in a square) time in seconds
+cone_pct,percentile of cone drill time by position
+vert,vertical jump measurement in inches
+vert_pct,percentile of vertical jump by position
+broad,broad jump measurement in inches
+broad_pct,percentile of broad jump by position
+bench,bench press (repetitions of 225 pounds) measurement
+bench_pct,percentile of bench press by position
